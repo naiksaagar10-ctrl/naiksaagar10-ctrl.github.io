@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a Five Out game</title>
+<meta name="description" content="You're invited to a game of Five Out, the finger game from school.">
+<meta property="og:title" content="Join my Five Out game!">
+<meta property="og:description" content="Tap to join the room. The finger game from school, now online with friends.">
+<meta property="og:image" content="https://naiksaagar10-ctrl.github.io/five-out-site/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+  :root { --bg:#06071a; --cy:#29f0ff; --mg:#ff3dbb; --text:#dff9ff; --muted:#8fb2c4; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 50% 0%, rgba(41,240,255,.22), transparent 60%), radial-gradient(ellipse at 50% 100%, rgba(255,61,187,.28), transparent 60%), var(--bg);
+    color:var(--text); font-family:'Chakra Petch', system-ui, sans-serif; display:flex; align-items:center; justify-content:center; padding:24px 16px; }
+  main { width:100%; max-width:420px; text-align:center; }
+  img { width:96px; height:96px; border-radius:22px; box-shadow:0 0 30px rgba(41,240,255,.35); }
+  h1 { font-family:'Audiowide', sans-serif; font-weight:400; letter-spacing:2px; margin:18px 0 6px; font-size:26px; }
+  p { color:var(--muted); line-height:1.5; margin:6px 0; }
+  .code { font-family:'Audiowide', sans-serif; font-size:56px; letter-spacing:10px; margin:14px 0 4px; color:#fff; text-shadow:0 0 18px var(--cy); }
+  .btn { display:block; margin:12px 0; padding:14px; border-radius:14px; border:2px solid var(--cy); color:var(--text); text-decoration:none; font-weight:700; letter-spacing:1px; background:rgba(41,240,255,.08); }
+  .btn.primary { border-color:var(--mg); background:rgba(255,61,187,.16); }
+  .stores { margin-top:22px; }
+  small { color:var(--muted); display:block; margin-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="https://naiksaagar10-ctrl.github.io/five-out-site/icon-256.png" alt="Five Out app icon">
+  <h1>JOIN MY GAME</h1>
+  <p>You're invited to a room in <b>Five Out</b>, the finger game from school.</p>
+  <div class="code" id="code">····</div>
+  <p>Room code</p>
+  <a class="btn primary" id="open" href="#">Open in Five Out</a>
+  <div class="stores">
+    <p>Don't have Five Out yet? Get it, open it, tap <b>Play with friends</b> and enter the code above.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6831901722">Download on the App Store</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.naikstudios.fiveout">Get it on Google Play</a>
+  </div>
+  <small>Five Out by Naik Studios</small>
+</main>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var code = (q.get('c') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 4);
+    if (code.length === 4) document.getElementById('code').textContent = code;
+    var app = 'fiveout://join?c=' + code;
+    var android = /Android/i.test(navigator.userAgent);
+    var play = 'https://play.google.com/store/apps/details?id=com.naikstudios.fiveout';
+    var intent = 'intent://join?c=' + code + '#Intent;scheme=fiveout;package=com.naikstudios.fiveout;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+    var open = document.getElementById('open');
+    open.href = android ? intent : app;
+    // On Android, try opening the app straight away (falls back to the Play Store).
+    if (android && code.length === 4) setTimeout(function () { location.href = intent; }, 300);
+  })();
+</script>
+</body>
+</html>
