@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "UJSW9LNZA8.com.naikstudios.fiveout",
+        "appIDs": ["UJSW9LNZA8.com.naikstudios.fiveout"],
+        "paths": ["/join", "/join/*"],
+        "components": [
+          { "/": "/join" },
+          { "/": "/join/*" }
+        ]
+      }
+    ]
+  }
+}
